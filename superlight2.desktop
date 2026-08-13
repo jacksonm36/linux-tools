@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Superlight 2
+Comment=Set DPI and polling rate on Logitech G PRO X Superlight 2
+Exec=gpx2-ctl
+Icon=input-mouse
+Terminal=false
+Categories=Settings;HardwareSettings;
+StartupNotify=true
