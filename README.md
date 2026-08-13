@@ -12,10 +12,10 @@ There are two implementations in this tree:
 | HID++ | Solaar `logitech_receiver` | Direct hidraw |
 | Typical use | Fallback / reference | Daily driver |
 
-GitHub: [jacksonm36/linux-tools](https://github.com/jacksonm36/linux-tools)  
+Published on GitHub as [linux-tools](https://github.com/jacksonm36/linux-tools).  
 Branches: [`superlight2-python`](https://github.com/jacksonm36/linux-tools/tree/superlight2-python) · [`superlight2-rust`](https://github.com/jacksonm36/linux-tools/tree/superlight2-rust)
 
-Hardware used here: WPID `40A9`, Lightspeed receiver `046d:c54d`, wired USB `046d:c09b`, serial `572B048D`.
+Hardware used here: WPID `40A9`, Lightspeed receiver `046d:c54d`, wired USB `046d:c09b`.
 
 ---
 
@@ -79,11 +79,7 @@ Install:
 install -m755 target/release/gpx2-ctl ~/.local/bin/superlight-2-rust
 ```
 
-The desktop entry **Superlight 2-rust** should use the **full path** in `Exec=` (Plasma often does not see `~/.local/bin` for `.desktop` files):
-
-```
-Exec=/home/<user>/.local/bin/superlight-2-rust
-```
+The desktop entry **Superlight 2-rust** launches `$HOME/.local/bin/superlight-2-rust` (Plasma often does not see `~/.local/bin` in `PATH` for `.desktop` files).
 
 ### Python
 
