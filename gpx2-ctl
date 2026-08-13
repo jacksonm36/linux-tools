@@ -1,0 +1,12 @@
+#!/bin/sh
+# Prefer the native binary when built; otherwise fall back to Python.
+ROOT=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+BIN="$ROOT/target/release/gpx2-ctl"
+if [ -x "$BIN" ]; then
+  exec "$BIN" "$@"
+fi
+export PYTHONPATH="$ROOT${PYTHONPATH:+:$PYTHONPATH}"
+if [ "$#" -eq 0 ]; then
+  set -- gui
+fi
+exec python3 "$ROOT/gpx2_ctl.py" "$@"

@@ -1,17 +1,31 @@
-# linux-tools
+# Superlight 2-rust
 
-Personal Linux tools.
+Linux GUI + CLI for the Logitech G Pro X Superlight 2. Writes **DPI**, **poll rate**, and **LIGHTFORCE** into onboard profile 1 (the same memory G HUB uses), so 2000/4000/8000 Hz can stay set.
 
-## Superlight 2
-
-Linux GUI + CLI for the Logitech G PRO X Superlight 2. Writes DPI, poll rate, and LIGHTFORCE into onboard profile 1 (the same flash G HUB uses).
-
-| Branch | What it is |
-|---|---|
-| [`superlight2-python`](../../tree/superlight2-python) | Python (Solaar + PySide6) |
-| [`superlight2-rust`](../../tree/superlight2-rust) | Native Rust (`superlight-2-rust`) |
+## Rust (native)
 
 ```bash
-git clone -b superlight2-rust https://github.com/jacksonm36/linux-tools.git
-git clone -b superlight2-python https://github.com/jacksonm36/linux-tools.git
+cargo build --release
+./target/release/gpx2-ctl              # GUI
+./target/release/gpx2-ctl status
+./target/release/gpx2-ctl set --dpi 1600 --rate 2000
+./target/release/gpx2-ctl set --rate 4000
+./target/release/gpx2-ctl set --dpi 800 --rate 2000 --dry-run
+./target/release/gpx2-ctl set --switch optical
 ```
+
+Install:
+
+```bash
+install -m755 target/release/gpx2-ctl ~/.local/bin/gpx2-ctl
+```
+
+## Python (fallback)
+
+```bash
+./gpx2-ctl              # GUI
+./gpx2-ctl status
+./gpx2-ctl set --dpi 1600 --rate 2000
+```
+
+Poll rates: 125, 250, 500, 1000, 2000, 4000, 8000 Hz.
