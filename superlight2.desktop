@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=Superlight 2-rust
+Comment=Set DPI, poll rate, and LIGHTFORCE on Logitech G PRO X Superlight 2
+Exec=/home/jackson/.local/bin/superlight-2-rust
+Icon=input-mouse
+Terminal=false
+Categories=Settings;HardwareSettings;
+Keywords=logitech;mouse;dpi;superlight;lightspeed;
+StartupNotify=true
+StartupWMClass=superlight-2-rust

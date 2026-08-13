@@ -1,0 +1,19 @@
+[package]
+name = "superlight-2-rust"
+version = "0.1.0"
+edition = "2021"
+description = "Logitech G PRO X Superlight 2 onboard DPI, poll rate, and LIGHTFORCE control"
+license = "MIT"
+
+[[bin]]
+name = "gpx2-ctl"
+path = "src/main.rs"
+
+[dependencies]
+anyhow = "1"
+clap = { version = "4", features = ["derive"] }
+eframe = { version = "0.32", default-features = true, features = ["persistence"] }
+libc = "0.2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+thiserror = "2"
